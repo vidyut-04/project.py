@@ -1,0 +1,123 @@
+import webbrowser as w
+import time
+def greet():
+    print("""===========================================
+              💻BLAZE ZONE💻
+============================================
+""")
+
+def menu():
+    menulist = {1:{"name":"Sony"},
+                2:{"name":"Xbox"},
+                3:{"name":"MSI"}}
+    print()
+    for i in menulist:
+        print(i,":",menulist[i]["name"])
+    print()
+    ch=int(input("Enter the choice (1/2/3):"))
+    if ch==1:
+        Sony()
+    elif ch==2:
+        Xbox()
+    elif ch==3:
+        MSI()
+    else:
+        print("The product is currently not available")
+        menu()
+   
+def bill(hlist,ch):
+    print()
+    item = hlist[ch]["name"]
+    price = hlist[ch]["price"]
+    quantity = int(input("Enter the quantity (In Numbers):"))
+       
+    bill=f"""         BLAZE ZONE
+--------------------------
+Item     :{item}
+Quantity :{quantity}
+Price    :Rs.{price}
+--------------------------
+Amount to pay :Rs.{(quantity*price)}
+--------------------------
+Thank you for visiting
+"""
+    print(bill)
+    file = open("bill.txt","a")
+    file.write(bill)
+    file.close()
+def Sony():
+    hlist = {1:{"name":"PS4","price":25000},
+            2:{"name":"Gaming Headset","price":6200},
+            3:{"name":"Speaker","price":2500}}
+    print()
+    for i in hlist:
+        print(i,":",hlist[i]["name"]," Rs.",hlist[i]["price"])
+    print()
+    ch=int(input("Enter the choice (1/2/3):"))
+    if ch==1:
+        w.open_new_tab("https://www.sony.co.in/electronics/ps4-ps3-gaming-consoles")
+        time.sleep(10)
+        bill(hlist,ch)
+       
+    elif ch==2:
+        w.open_new_tab("https://www.sony.co.in/headphones/headband")
+        time.sleep(10)
+        bill(hlist,ch)
+    elif ch==3:
+        w.open_new_tab("https://www.sony.co.in/audio-systems/gallery")
+        time.sleep(10)
+        bill(hlist,ch)
+    else:
+        print("The product is currently not available")
+        menu()
+def xbox():
+        hlist = {1:{"name":"Controller","price":2500},
+            2:{"name":"Gaming Headset","price":6200},
+            3:{"name":"Storage extension","price":2500}}
+        print()
+        for i in hlist:
+            print(i,":",hlist[i]["name"]," Rs.",hlist[i]["price"])
+        print()
+        ch=int(input("Enter the choice (1/2/3):"))
+        if ch==1:
+            w.open_new_tab("https://www.xbox.com/en-in/accessories?xr=shellnav#controllers")
+            time.sleep(10)
+            bill(hlist,ch)  
+        elif ch==2:
+            w.open_new_tab("https://www.xbox.com/en-in/accessories?xr=shellnav#headsets")
+            time.sleep(10)
+            bill(hlist,ch)
+        elif ch==3:
+            w.open_new_tab("https://www.xbox.com/en-in/accessories?xr=shellnav#storage")
+            time.sleep(10)
+            bill(hlist,ch)
+        else:
+            print("The product is currently not available")
+            menu()
+def MSI():
+    hlist = {1:{"name":"Laptop","price":50000},
+            2:{"name":"Mother board","price":10000},
+            3:{"name":"Keyboard","price":5000}}
+    print()
+    for i in hlist:
+        print(i,":",hlist[i]["name"]," Rs.",hlist[i]["price"])
+    print()
+    ch=int(input("Enter the choice (1/2/3):"))
+    if ch==1:
+        w.open_new_tab("https://www.msi.com/Laptops/Products?tag=Titan+Series")
+        time.sleep(10)
+        bill(hlist,ch)
+    elif ch==2:
+        w.open_new_tab("https://www.msi.com/Motherboards/Products?tag=MEG-Series")
+        time.sleep(10)
+        bill(hlist,ch)
+    elif ch==3:
+        w.open_new_tab("https://www.msi.com/Gaming-Gear/Products?tag=Keyboards")
+        time.sleep(10)
+        bill(hlist,ch)
+    else:
+        print("The product is currently not available")
+        menu()
+greet()
+menu()
+
